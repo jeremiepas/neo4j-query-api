@@ -1,0 +1,69 @@
+cabal-version:      3.0
+name:               neo4j-query-api
+-- Package Versioning Policy (https://pvp.haskell.org): A.B.C.D. A.B changes when the API breaks,
+-- C when something is added, D for a fix. The released version equals the tag without its `v`.
+version:            0.1.0.0
+synopsis:           A client for the HTTP Query API (v2) of Neo4j 5
+description:
+  A client for the HTTP Query API (v2) of Neo4j 5.
+  .
+  See the README at <https://github.com/jeremiepas/neo4j-query-api#readme> for an introduction.
+homepage:           https://github.com/jeremiepas/neo4j-query-api
+bug-reports:        https://github.com/jeremiepas/neo4j-query-api/issues
+license:            MIT
+license-file:       LICENSE
+author:             jeremie de pas
+maintainer:         jeremiepas@users.noreply.github.com
+copyright:          2026 jeremie de pas
+category:           Database
+build-type:         Simple
+tested-with:        GHC ==9.8.4 || ==9.10.3 || ==9.12.2
+extra-doc-files:    README.md
+                    CHANGELOG.md
+
+source-repository head
+  type:     git
+  location: https://github.com/jeremiepas/neo4j-query-api.git
+
+common shared
+  default-language:   GHC2021
+  default-extensions: DerivingStrategies
+                      LambdaCase
+                      OverloadedStrings
+  ghc-options:        -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+                      -Wredundant-constraints -Wmissing-export-lists
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  Database.Neo4j.QueryApi
+  build-depends:    base >=4.19 && <5
+                 , aeson >=2.3 && <3
+                 , bytestring >=0.11 && <0.13
+                 , text >=2.0 && <3
+                 , http-client >=0.7 && <0.9
+                 , http-types >=0.12 && <0.14
+                 , containers >=0.6 && <0.8
+                 , network >=3.1 && <3.3
+                 , scientific >=0.3 && <0.4
+  other-modules:
+    Database.Neo4j.QueryApi.Connection
+    Database.Neo4j.QueryApi.Values
+    Database.Neo4j.QueryApi.Statement
+    Database.Neo4j.QueryApi.Client
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  other-modules:    Database.Neo4j.QueryApi.ValuesSpec
+  ghc-options:      -threaded
+  build-depends:    base >=4.19 && <5
+                  , aeson >=2.3 && <3
+                  , bytestring >=0.11 && <0.13
+                  , hspec >=2.10 && <3
+                  , neo4j-query-api
+                  , scientific >=0.3 && <0.4
+                  , text >=2.0 && <3
+                  , vector >=0.12 && <0.14
