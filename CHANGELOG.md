@@ -6,4 +6,6 @@ breaks, `C` when something is added and `D` for a fix.
 
 ## Unreleased
 
+## 0.1.0.0 — 2026-12-04
+
 - First version, extracted from two applications that each had their own copy of this code.
