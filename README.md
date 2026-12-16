@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/jeremiepas/neo4j-query-api/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremiepas/neo4j-query-api/actions/workflows/ci.yml)
 [![Hackage](https://img.shields.io/hackage/v/neo4j-query-api.svg)](https://hackage.haskell.org/package/neo4j-query-api)
-[![hackage.avionix](https://img.shields.io/endpoint?url=https%3A%2F%2Fgithub.com%2Fjeremiepas%2Fneo4j-query-api%2Freleases%2Flatest%2Fdownload%2Fhackage-avionix.json)](https://hackage.avionix.space/package/neo4j-query-api)
+[![hackage.avionix](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjeremiepas%2Fneo4j-query-api%2Fbadges%2Fhackage-avionix.json)](https://hackage.avionix.space/package/neo4j-query-api)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A client for the HTTP Query API (v2) of Neo4j 5.
