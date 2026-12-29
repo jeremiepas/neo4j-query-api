@@ -44,6 +44,8 @@ data Conn = Conn
   -- ^ The address without a trailing slash, ready for the path of a request.
   }
 
+-- | Make a connection from its settings: one HTTP client manager, with a response
+-- timeout of two minutes. Nothing is sent to the instance yet.
 newConn :: Neo4jSettings -> IO Conn
 newConn settings = do
   manager <- newManager defaultManagerSettings { managerResponseTimeout = responseTimeoutMicro 120000000 }
