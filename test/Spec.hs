@@ -4,6 +4,8 @@ module Main (main) where
 
 import Test.Hspec
 import Database.Neo4j.QueryApi
+import qualified Database.Neo4j.QueryApi.AccessModeSpec as AccessModeSpec
+import qualified Database.Neo4j.QueryApi.TransactionSpec as TransactionSpec
 import qualified Database.Neo4j.QueryApi.ValuesSpec as ValuesSpec
 import Data.Aeson
 import Data.Aeson.Key qualified as K
@@ -16,6 +18,8 @@ import qualified Data.Vector as V
 main :: IO ()
 main = hspec $ do
   ValuesSpec.spec
+  AccessModeSpec.spec
+  TransactionSpec.spec
   describe "Neo4jQueryApi Parameters" $ do
     it "encodes simple params correctly" $ do
       let rendered p = either (error . T.unpack) id (renderParam p)

@@ -18,18 +18,48 @@ build-depends: neo4j-query-api ^>=0.1
 ## Example
 
 ```haskell
+{-# LANGUAGE OverloadedStrings #-}
 import Database.Neo4j.QueryApi
 
-settings = Neo4jSettings
-  { neo4jBaseUrl = "http://localhost:7475"
-  , neo4jUserName = "neo4j"
-  , neo4jSecret = "password"
-  , neo4jMarker = "meta|agent-memory"
-  }
-conn <- newConnection settings
-result <- runExceptT $ query conn Nothing "RETURN 1 AS ok" []
+main :: IO ()
+main = do
+  conn <- newConn Neo4jSettings
+    { neo4jBaseUrl = "http://localhost:7474"
+    , neo4jDatabase = "neo4j"
+    , neo4jUserName = "neo4j"
+    , neo4jSecret = "password"
+    }
+  rows <- query conn "RETURN $n AS n" [("n", ParamInt 1)]
+  print rows -- Right [[CInt 1]]
 ```
 
+`query` runs one statement in a transaction of its own and returns its rows, or a `Neo4jError`.
+
+### Read only
+
+`queryIn ReadAccess` sends the statement in the read access mode of the API. The server itself
+refuses a statement that writes, and a cluster may route the statement to a reader:
+
+```haskell
+people <- queryIn ReadAccess conn "MATCH (p:Person) RETURN p.name" []
+```
+
+### Several statements, committed together
+
+`withTransaction` opens an explicit transaction and gives it to an action. The transaction is
+committed when the action returns a `Right`. It is rolled back when the action returns a `Left` or
+throws, and nothing the action wrote is kept:
+
+```haskell
+result <- withTransaction conn $ \tx -> do
+  debit <- queryTx tx "MATCH (a:Account {id: $id}) SET a.balance = a.balance - 10" [("id", ParamInt 1)]
+  credit <- queryTx tx "MATCH (a:Account {id: $id}) SET a.balance = a.balance + 10" [("id", ParamInt 2)]
+  pure (debit >> credit)
+```
+
+`withTransactionIn ReadAccess` does the same in the read access mode. The server rolls back a
+transaction left idle longer than its `server.queryapi.transaction_idle_timeout`, and a statement
+that fails closes its transaction. Explicit transactions need a single instance or Aura.
 
 ## Build and test
 
