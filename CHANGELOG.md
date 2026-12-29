@@ -6,6 +6,8 @@ breaks, `C` when something is added and `D` for a fix.
 
 ## Unreleased
 
+## 0.1.1.0 — 2026-12-29
+
 - Added explicit transactions: `withTransaction` opens a transaction, gives it to an action that
   runs its statements with `queryTx` (or `rawRequestTx`), commits when the action returns a
   `Right`, and rolls back when it returns a `Left` or throws. `withTransactionIn` does the same in
